@@ -1,0 +1,25 @@
+header = [
+    bg = {
+        color = #ffffff;
+    };
+    font = {
+        size = 5px;
+        color= #000000;
+    };
+]
+
+class thisclass = [
+    border = {
+        color = #ff0000;
+        weight = 3px;
+    };
+    padding = 4px;
+];
+
+id thisid = [
+    margin = {
+        left = 10px;
+        right = 3px + thisclass.padding;
+    };
+    cursor = pointer;
+];
