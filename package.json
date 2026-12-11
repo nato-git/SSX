@@ -1,5 +1,19 @@
 {
+  "name": "ssx",
+  "version": "0.1.0",
+  "description": "Convert .ssx files into CSS",
+  "bin": {
+    "ssx": "./dist/run.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "prepare": "npm run build"
+  },
   "devDependencies": {
-    "@types/node": "^26.6.12"
+    "typescript": "^5.7.0",
+    "@types/node": "^22.0.0"
   }
 }

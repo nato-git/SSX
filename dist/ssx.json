@@ -1,0 +1,24 @@
+{
+    "bg": {
+        "color": "background-color",
+        "image": "background-image"
+    },
+    "border": {
+        "color": "border-color",
+        "width": "border-width",
+        "style": "border-style"
+    },
+    "font": {
+        "size": "font-size",
+        "color": "color",
+        "family": "font-family",
+        "weight": "font-weight",
+        "style": "font-style"
+    },
+    "margin": {
+        "right": "margin-right",
+        "left": "margin-left",
+        "top": "margin-top",
+        "bottom": "margin-bottom"
+    }
+}

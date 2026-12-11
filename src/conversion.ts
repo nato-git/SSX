@@ -1,5 +1,3 @@
-import fs from "fs";
-import path from "path";
 import json from "./ssx.json";
 
 const conversion = (sourceCode: string) => {
@@ -17,17 +15,17 @@ const conversion = (sourceCode: string) => {
                 var text = line.split("");
                 text[colonNumber] = "";
                 line = text.join("");
-                line = line.replace(ssxData[i][0], "").replace(/\ /g,"");
+                line = line.replace(ssxData[i][0], "");
                 const keys = Object.entries(ssxData[i][1]);
                 for(var j=0; j<keys.length; j++){
                     if(line.includes(keys[j][0])){
                         // ssxからcss
-                        line = line.replace(keys[j][0], `${keys[j][1]}`);
+                        line = line.replace(` ${keys[j][0]} `, keys[j][1]);
                     }
                 }
             }
         }
-        line = line.replace(/\,/g, "");
+        line = line.replace(/\,/g, "").replace(/\ /g,"");
         return line;
     }); 
     const changeWords = ((line: string) => {
