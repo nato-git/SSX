@@ -3,10 +3,11 @@
   "version": "0.1.0",
   "description": "Convert .ssx files into CSS",
   "bin": {
-    "ssx": "./dist/run.js"
+  "ssx": "./bin/ssx.cmd"
   },
   "files": [
-    "dist"
+    "dist",
+    "bin"
   ],
   "scripts": {
     "build": "tsc",

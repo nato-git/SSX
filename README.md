@@ -13,6 +13,16 @@ package.jsonに以下を書き加える。
 }
 ```
 
+## 更新方法
+
+ターミナルで以下のコマンドを実行する。
+```cmd
+npm update ssx
+```
+```cmd
+npm rebuild ssx
+```
+
 ## 使用方法
 
 ここでは、headerなどをクラス、bgなどを属性、colorなどをプロパティ、#fffなどを値という。また、記入するファイルは **src/index.ssx** 、出力されるファイルは **dist/css/index.css** とする。  
