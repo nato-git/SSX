@@ -3,7 +3,7 @@ import path from "path";
 import json from "./ssx.json";
 
 const conversion = (sourceCode: string) => {
-    sourceCode = sourceCode.replace(/\n/g, "");
+    sourceCode = sourceCode.replace(/\r?\n/g, "");
     // クラスごとに分ける
     const lines: string[] = sourceCode.split("]");
     // ssxとcssの対応表
@@ -17,12 +17,12 @@ const conversion = (sourceCode: string) => {
                 var text = line.split("");
                 text[colonNumber] = "";
                 line = text.join("");
-                line = line.replace(ssxData[i][0], "");
+                line = line.replace(ssxData[i][0], "").replace(/\ /g,"");
                 const keys = Object.entries(ssxData[i][1]);
                 for(var j=0; j<keys.length; j++){
                     if(line.includes(keys[j][0])){
                         // ssxからcss
-                        line = line.replace(keys[j][0], keys[j][1]);
+                        line = line.replace(keys[j][0], `${keys[j][1]}`);
                     }
                 }
             }
@@ -43,22 +43,25 @@ const conversion = (sourceCode: string) => {
 
         // ssx => css
         line = toCss(line);
-        
+
+        // ; => ;\n
+        line = line.replace(/\;/g, ";\n ");
+
         // delete {}
         line = line.replace(/\{/g, "").replace(/\}/g, "");
         line += "]";
         
         // [] => {}
-        line = line.replace(/\[/g, "{").replace(/\]/g, "}");
+        line = line.replace(/\[/g, "{\n ").replaceAll(" ]", "}\n");
         return line
     });
     const rows: string[] = lines.map((line) => {
         line = changeWords(line);
-        return line
+        return line.trim();
     });
     
-    const text: string = rows.join("");
-    return text
+    const text: string = rows.join("\r\n\n");
+    return text;
 };
 
 export default conversion;
