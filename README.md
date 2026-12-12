@@ -26,7 +26,7 @@ npm rebuild ssx
 ## 使用方法
 
 ここでは、headerなどをクラス、bgなどを属性、colorなどをプロパティ、#fffなどを値という。また、記入するファイルは **src/index.ssx** 、出力されるファイルは **dist/css/index.css** とする。  
-クラスからは```[]```で属性を囲う。属性からは```{}```でプロパティを囲い、```{}```の終わりには **必ず** ```,```をつける。プロパティの前後には **必ず** 半角の空白``` ```を入れる。htmlのクラスにあたるものにははじめに```class```、IDにあたるものには```id```と書く。  
+クラスからは```[]```で属性を囲う。属性からは```{}```でプロパティを囲い、```{}```の終わりには **必ず** ```,```をつける。htmlのクラスにあたるものにははじめに```class```、IDにあたるものには```id```と書く。  
 
 ### 注意
  **bg.color = #000; と書くことはできない。**  
@@ -38,8 +38,8 @@ header = [
         color = #ffffff;
     },
     border = {
-        color= #000000;
-    },
+        color = #000000;
+    }
 ]
 
 class thisclass = [
@@ -53,14 +53,17 @@ class thisclass = [
     font = {
         color = #eeeeee;
         size = 10px;
-    }
+    },
     padding = 4px;
 ]
 
 id thisid = [
     margin = {
         left = 10px;
-        right = 3px + thisclass.padding;　// thisclass.paddingなどの他クラスからの値入手は作成途中のため使用できません。
+        right = 3px;
+    },
+    padding = {
+        top = 5px;
     },
     cursor = pointer;
 ]

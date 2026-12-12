@@ -6,7 +6,8 @@
     "border": {
         "color": "border-color",
         "width": "border-width",
-        "style": "border-style"
+        "style": "border-style",
+        "radius": "border-radius"
     },
     "font": {
         "size": "font-size",
@@ -16,9 +17,17 @@
         "style": "font-style"
     },
     "margin": {
+        "body": "margin",
         "right": "margin-right",
         "left": "margin-left",
         "top": "margin-top",
         "bottom": "margin-bottom"
+    },
+    "padding": {
+        "body": "padding",
+        "right": "padding-right",
+        "left": "padding-left",
+        "top": "padding-top",
+        "bottom": "padding-bottom"
     }
 }
