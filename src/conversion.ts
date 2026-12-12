@@ -7,8 +7,8 @@ const conversion = (sourceCode: string) => {
     // ssxとcssの対応表
     const ssxData = Object.entries(json);
     const toCss = ((line: string) => {
+        // 各属性にわける
         var attribute = line.split(",");
-        console.log(attribute);
         for(var n=0; n<attribute.length; n++){
             for(var i=0; i<ssxData.length; i++){
                 if(attribute[n].includes(ssxData[i][0])){
