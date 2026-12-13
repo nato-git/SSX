@@ -1,6 +1,14 @@
+# SSX
+
 ## インストール方法
 
 ターミナルで以下のコマンドを実行する。
+```cmd
+npm install -D typescript
+```
+```cmd
+npx tsc --init
+```
 ```cmd
 npm install github:nato-git/SSX
 ```
