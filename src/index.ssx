@@ -7,7 +7,7 @@ header = [
     }
 ]
 
-class thisclass = [
+CLASS thisclass = [
     border = {
         color = #ff0000;
         width = 3px;
@@ -22,7 +22,7 @@ class thisclass = [
     padding = 4px;
 ]
 
-id thisid = [
+ID thisid = [
     margin = {
         left = 10px;
         right = 3px;

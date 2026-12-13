@@ -15,7 +15,7 @@ const conversion = (sourceCode: string) => {
                     var selectAttribute = attribute[n];
                     const classNumber = selectAttribute.indexOf(ssxData[i][0]);
                     if(selectAttribute.includes("{")){
-                        const colonNumber = selectAttribute.indexOf(":", classNumber);
+                        const colonNumber = selectAttribute.indexOf("=", classNumber);
                         var text = selectAttribute.split("");
                         text[colonNumber] = "";
                         selectAttribute = text.join("");
@@ -38,17 +38,17 @@ const conversion = (sourceCode: string) => {
     }); 
     const changeWords = ((line: string) => {
         if(line.trim() === "") return line;
+        // ssx => css
+        line = toCss(line);
+
         // class => .name, id => #name
-        line = line.replace("class ", ".").replace("id ", "#");
+        line = line.replace("CLASS", ".").replace("ID", "#");
 
         // = => :
         // head only
         line = line.replace("=", "");
         // all
         line = line.replace(/=/g, ":");
-
-        // ssx => css
-        line = toCss(line);
 
         // ; => ;\n
         line = line.replace(/\;/g, ";\n ");
