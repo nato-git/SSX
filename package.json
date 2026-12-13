@@ -1,6 +1,6 @@
 {
   "name": "ssx",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "description": "Convert .ssx files into CSS",
   "bin": {
   "ssx": "./bin/ssx.cmd"

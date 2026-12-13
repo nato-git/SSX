@@ -15,7 +15,7 @@ const conversion = (sourceCode) => {
         var attribute = line.split(",");
         for (var n = 0; n < attribute.length; n++) {
             for (var i = 0; i < ssxData.length; i++) {
-                if (attribute[n].includes(ssxData[i][0])) {
+                if (attribute[n].includes(ssxData[i][0]) && !attribute[n].includes(`${ssxData[i][0]};`)) {
                     var selectAttribute = attribute[n];
                     const classNumber = selectAttribute.indexOf(ssxData[i][0]);
                     if (selectAttribute.includes("{")) {
@@ -28,7 +28,7 @@ const conversion = (sourceCode) => {
                         for (var j = 0; j < keys.length; j++) {
                             if (selectAttribute.includes(keys[j][0])) {
                                 //ssxからcss
-                                selectAttribute = selectAttribute.replace(keys[j][0], keys[j][1]);
+                                selectAttribute = selectAttribute.replace(`${keys[j][0]}`, keys[j][1]);
                             }
                         }
                     }
@@ -37,7 +37,7 @@ const conversion = (sourceCode) => {
             }
         }
         line = attribute.join(",");
-        line = line.replace(/\,/g, "").replace(/\ /g, "");
+        line = line.replace(/\,/g, "").replaceAll("\n\n", "");
         return line;
     });
     const changeWords = ((line) => {
@@ -46,7 +46,7 @@ const conversion = (sourceCode) => {
         // ssx => css
         line = toCss(line);
         // class => .name, id => #name
-        line = line.replace("CLASS", ".").replace("ID", "#");
+        line = line.replace("CLASS ", ".").replace("ID ", "#");
         // = => :
         // head only
         line = line.replace("=", "");
