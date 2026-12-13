@@ -24,7 +24,6 @@ const conversion = (sourceCode: string) => {
                         if(selectAttribute.replace(/\ /g, "").includes(`${ssxData[i][0]}{`)){
                             selectAttribute = selectAttribute.replace(ssxData[i][0], "");
                         }
-                        console.log(selectAttribute, ssxData[i][0]);
                         const keys = Object.entries(ssxData[i][1]);
                         for(var j=0; j<keys.length; j++){
                             if(selectAttribute.replace(/\ /g, "").includes(`${keys[j][0]}=`)){
@@ -38,7 +37,7 @@ const conversion = (sourceCode: string) => {
             }
         }
         line = attribute.join(",");
-        line = line.replace(/\}\,/g, "").replaceAll("\n\n","");
+        line = line.replace(/\}\,/g, "");
         return line;
     }); 
     const changeWords = ((line: string) => {
@@ -63,12 +62,12 @@ const conversion = (sourceCode: string) => {
         line += "]";
         
         // [] => {}
-        line = line.replace(/\[/g, "{\n ").replaceAll(" ]", "}\n");
+        line = line.replace(/\[/g, "{\n ").replace(/\ \]/g, "}\n");
         return line
     });
     const rows: string[] = lines.map((line) => {
         line = changeWords(line);
-        return line.trim();
+        return line.trim().replace(/\ \ /g, "");
     });
     
     const text: string = rows.join("\r\n\n");

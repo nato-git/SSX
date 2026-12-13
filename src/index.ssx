@@ -1,5 +1,5 @@
 html=[
-    bg= {
+    bg = {
         color = #f4f7f6;
     },
     font = {
@@ -110,7 +110,7 @@ CLASS project = [
         gap = 20px;
     },
     scroll = {
-        snap_type = x mandatory; 
+        snap_type = x mandatory;
         width = none;
     },
     padding = {

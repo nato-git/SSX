@@ -15,19 +15,23 @@ const conversion = (sourceCode) => {
         var attribute = line.split(",");
         for (var n = 0; n < attribute.length; n++) {
             for (var i = 0; i < ssxData.length; i++) {
-                if (attribute[n].includes(ssxData[i][0]) && !attribute[n].includes(`${ssxData[i][0]};`)) {
+                // 属性が含まれてる&「属性;」の形じゃない&クラス名じゃない
+                if (attribute[n].includes(ssxData[i][0]) && !attribute[n].includes(`${ssxData[i][0]};`) && attribute[n].indexOf(ssxData[i][0]) > attribute[n].indexOf("[")) {
                     var selectAttribute = attribute[n];
                     const classNumber = selectAttribute.indexOf(ssxData[i][0]);
                     if (selectAttribute.includes("{")) {
+                        // 属性と付属の=を削除
                         const equalNumber = selectAttribute.indexOf("=", classNumber);
                         var text = selectAttribute.split("");
                         text[equalNumber] = "";
                         selectAttribute = text.join("");
-                        selectAttribute = selectAttribute.replace(ssxData[i][0], "");
+                        if (selectAttribute.replace(/\ /g, "").includes(`${ssxData[i][0]}{`)) {
+                            selectAttribute = selectAttribute.replace(ssxData[i][0], "");
+                        }
                         const keys = Object.entries(ssxData[i][1]);
                         for (var j = 0; j < keys.length; j++) {
-                            if (selectAttribute.includes(keys[j][0])) {
-                                //ssxからcss
+                            if (selectAttribute.replace(/\ /g, "").includes(`${keys[j][0]}=`)) {
+                                // ssxからcss
                                 selectAttribute = selectAttribute.replace(`${keys[j][0]}`, keys[j][1]);
                             }
                         }
@@ -37,7 +41,7 @@ const conversion = (sourceCode) => {
             }
         }
         line = attribute.join(",");
-        line = line.replace(/\,/g, "").replaceAll("\n\n", "");
+        line = line.replace(/\}\,/g, "");
         return line;
     });
     const changeWords = ((line) => {
@@ -58,12 +62,12 @@ const conversion = (sourceCode) => {
         line = line.replace(/\{/g, "").replace(/\}/g, "");
         line += "]";
         // [] => {}
-        line = line.replace(/\[/g, "{\n ").replaceAll(" ]", "}\n");
+        line = line.replace(/\[/g, "{\n ").replace(/\ \]/g, "}\n");
         return line;
     });
     const rows = lines.map((line) => {
         line = changeWords(line);
-        return line.trim();
+        return line.trim().replace(/\ \ /g, "");
     });
     const text = rows.join("\r\n\n");
     return text;
