@@ -11,39 +11,47 @@ const conversion = (sourceCode) => {
     // ssxとcssの対応表
     const ssxData = Object.entries(ssx_json_1.default);
     const toCss = ((line) => {
-        for (var i = 0; i < ssxData.length; i++) {
-            if (line.includes(ssxData[i][0])) {
-                // 各属性の番号に最も近いコロンを削除
-                const classNumber = line.indexOf(ssxData[i][0]);
-                const colonNumber = line.indexOf(":", classNumber);
-                var text = line.split("");
-                text[colonNumber] = "";
-                line = text.join("");
-                line = line.replace(ssxData[i][0], "");
-                const keys = Object.entries(ssxData[i][1]);
-                for (var j = 0; j < keys.length; j++) {
-                    if (line.includes(keys[j][0])) {
-                        // ssxからcss
-                        line = line.replace(` ${keys[j][0]} `, keys[j][1]);
+        // 各属性にわける
+        var attribute = line.split(",");
+        for (var n = 0; n < attribute.length; n++) {
+            for (var i = 0; i < ssxData.length; i++) {
+                if (attribute[n].includes(ssxData[i][0])) {
+                    var selectAttribute = attribute[n];
+                    const classNumber = selectAttribute.indexOf(ssxData[i][0]);
+                    if (selectAttribute.includes("{")) {
+                        const equalNumber = selectAttribute.indexOf("=", classNumber);
+                        var text = selectAttribute.split("");
+                        text[equalNumber] = "";
+                        selectAttribute = text.join("");
+                        selectAttribute = selectAttribute.replace(ssxData[i][0], "");
+                        const keys = Object.entries(ssxData[i][1]);
+                        for (var j = 0; j < keys.length; j++) {
+                            if (selectAttribute.includes(keys[j][0])) {
+                                //ssxからcss
+                                selectAttribute = selectAttribute.replace(keys[j][0], keys[j][1]);
+                            }
+                        }
                     }
+                    attribute[n] = selectAttribute;
                 }
             }
         }
+        line = attribute.join(",");
         line = line.replace(/\,/g, "").replace(/\ /g, "");
         return line;
     });
     const changeWords = ((line) => {
         if (line.trim() === "")
             return line;
+        // ssx => css
+        line = toCss(line);
         // class => .name, id => #name
-        line = line.replace("class ", ".").replace("id ", "#");
+        line = line.replace("CLASS", ".").replace("ID", "#");
         // = => :
         // head only
         line = line.replace("=", "");
         // all
         line = line.replace(/=/g, ":");
-        // ssx => css
-        line = toCss(line);
         // ; => ;\n
         line = line.replace(/\;/g, ";\n ");
         // delete {}

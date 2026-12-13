@@ -15,9 +15,9 @@ const conversion = (sourceCode: string) => {
                     var selectAttribute = attribute[n];
                     const classNumber = selectAttribute.indexOf(ssxData[i][0]);
                     if(selectAttribute.includes("{")){
-                        const colonNumber = selectAttribute.indexOf("=", classNumber);
+                        const equalNumber = selectAttribute.indexOf("=", classNumber);
                         var text = selectAttribute.split("");
-                        text[colonNumber] = "";
+                        text[equalNumber] = "";
                         selectAttribute = text.join("");
                         selectAttribute = selectAttribute.replace(ssxData[i][0], "");
                         const keys = Object.entries(ssxData[i][1]);
