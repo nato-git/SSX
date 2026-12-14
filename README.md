@@ -1,5 +1,5 @@
 # SSX
-
+### version-1.0.0
 SSXはCSSへのコンパイラです。リストのような書き方で、プロパティの分類ごとに分けて書くことができます。分類ごとに分けられるのでCSSをよりわかりやすく書くことができます。
 
 ## インストール方法
@@ -52,7 +52,7 @@ header = [
     }
 ]
 
-class thisclass = [
+CLASS thisclass = [
     border = {
         color = #ff0000;
         width = 3px;
@@ -64,10 +64,12 @@ class thisclass = [
         color = #eeeeee;
         size = 10px;
     },
-    padding = 4px;
+    padding = {
+        body = 4px;
+    }
 ]
 
-id thisid = [
+ID thisid = [
     margin = {
         left = 10px;
         right = 3px;
@@ -75,7 +77,9 @@ id thisid = [
     padding = {
         top = 5px;
     },
-    cursor = pointer;
+    ui = {
+        cursor = pointer;
+    }
 ]
 ```
 
